@@ -10,7 +10,6 @@ class FaceDetector:
         nms_threshold=0.3,
         top_k=5000
     ):
-        # Получаем путь к модели
         project_dir = Path(__file__).resolve().parent
         self.model_path = project_dir / model_path
 
@@ -19,7 +18,6 @@ class FaceDetector:
                 f"Модель не найдена: {self.model_path}"
             )
 
-        # Создаём детектор лиц YuNet
         self.detector = cv2.FaceDetectorYN.create(
             str(self.model_path),
             "",
@@ -40,12 +38,10 @@ class FaceDetector:
 
         height, width = frame.shape[:2]
 
-        # Обновляем размер входного изображения
         if self.input_size != (width, height):
             self.detector.setInputSize((width, height))
             self.input_size = (width, height)
 
-        # Запускаем обнаружение
         _, faces = self.detector.detect(frame)
 
         detected_faces = []
