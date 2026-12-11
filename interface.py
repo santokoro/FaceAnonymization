@@ -111,7 +111,6 @@ class VideoWorker(QThread):
 
                 frame_number += 1
 
-                # Расчёт текущего FPS
                 elapsed = time.perf_counter() - start_time
                 current_fps = frame_number / elapsed if elapsed > 0 else 0
 
@@ -120,7 +119,6 @@ class VideoWorker(QThread):
                     current_fps
                 )
 
-                # Преобразование кадра для PyQt5
                 rgb = cv2.cvtColor(
                     frame,
                     cv2.COLOR_BGR2RGB
