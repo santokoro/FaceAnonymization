@@ -6,9 +6,6 @@ class FaceAnonymizer:
 
     @staticmethod
     def apply_blur(frame, box, strength=51):
-        """
-        Анонимизация лица с помощью Gaussian Blur.
-        """
 
         x, y, w, h = box
         height, width = frame.shape[:2]
@@ -40,9 +37,6 @@ class FaceAnonymizer:
 
     @staticmethod
     def apply_pixelation(frame, box, pixel_size=12):
-        """
-        Анонимизация лица с помощью пикселизации.
-        """
 
         x, y, w, h = box
         height, width = frame.shape[:2]
@@ -80,9 +74,7 @@ class FaceAnonymizer:
         frame[y1:y2, x1:x2] = pixelated
 
     def anonymize(self, frame, detected_faces, method="blur"):
-        """
-        Применяет выбранный метод ко всем обнаруженным лицам.
-        """
+
 
         for face in detected_faces:
             box = face["box"]
