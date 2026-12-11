@@ -17,7 +17,6 @@ ANNOTATED_DIR = RESULTS_DIR / "annotated"
 
 
 def select_frames(total_frames, number):
-    """Равномерно выбирает кадры по всей продолжительности видео."""
 
     if total_frames <= 0:
         return []
