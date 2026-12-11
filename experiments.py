@@ -16,7 +16,6 @@ def run_experiment(video_path, method, strength):
     print("Интенсивность:", strength)
     print("=" * 45)
 
-    # Инициализация детектора и анонимизатора
     detector = FaceDetector()
     anonymizer = FaceAnonymizer()
 
@@ -57,7 +56,6 @@ def run_experiment(video_path, method, strength):
     frame_count = 0
     face_count = 0
 
-    # Измеряем время обработки кадров
     start_time = time.perf_counter()
 
     try:
@@ -68,12 +66,10 @@ def run_experiment(video_path, method, strength):
             if not ret:
                 break
 
-            # Детекция лиц
             faces = detector.detect(frame)
 
             face_count += len(faces)
 
-            # Анонимизация
             for face in faces:
 
                 box = face["box"]
@@ -94,7 +90,6 @@ def run_experiment(video_path, method, strength):
                         strength
                     )
 
-            # Сохранение кадра
             writer.write(frame)
 
             frame_count += 1
@@ -111,7 +106,6 @@ def run_experiment(video_path, method, strength):
         cap.release()
         writer.release()
 
-    # Расчёт показателей
     processing_fps = (
         frame_count / elapsed if elapsed > 0 else 0
     )
@@ -154,7 +148,6 @@ def main():
         print("Ошибка: тестовое видео не найдено!")
         return
 
-    # Параметры эксперимента
     experiments = [
         ("blur", 41),
         ("pixelation", 15)
@@ -172,7 +165,6 @@ def main():
 
         results.append(result)
 
-    # Сохранение результатов в CSV
     results_path = (
         project_dir / "results" / "experiment_results.csv"
     )
