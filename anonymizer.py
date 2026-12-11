@@ -13,7 +13,6 @@ class FaceAnonymizer:
         x, y, w, h = box
         height, width = frame.shape[:2]
 
-        # Немного расширяем область лица
         padding_x = int(w * 0.15)
         padding_y = int(h * 0.20)
 
@@ -27,7 +26,6 @@ class FaceAnonymizer:
         if roi.size == 0:
             return
 
-        # Размер ядра должен быть нечётным
         kernel = max(3, strength)
         if kernel % 2 == 0:
             kernel += 1
@@ -64,7 +62,6 @@ class FaceAnonymizer:
 
         roi_height, roi_width = roi.shape[:2]
 
-        # Уменьшаем изображение
         small = cv2.resize(
             roi,
             (
@@ -74,7 +71,6 @@ class FaceAnonymizer:
             interpolation=cv2.INTER_LINEAR
         )
 
-        # Увеличиваем обратно с эффектом мозаики
         pixelated = cv2.resize(
             small,
             (roi_width, roi_height),
