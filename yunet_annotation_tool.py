@@ -31,7 +31,6 @@ ANNOTATIONS_FILE = RESULTS_DIR / "annotations.json"
 
 
 class ImageCanvas(QWidget):
-    """Отображает кадр, обнаружения и позволяет рисовать пропущенные лица."""
 
     missed_box_added = pyqtSignal(tuple)
 
