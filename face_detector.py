@@ -30,11 +30,7 @@ class FaceDetector:
         self.input_size = None
 
     def detect(self, frame):
-        """
-        Обнаруживает лица на одном видеокадре.
 
-        Возвращает список обнаруженных лиц.
-        """
 
         height, width = frame.shape[:2]
 
@@ -67,9 +63,7 @@ class FaceDetector:
 
     @staticmethod
     def draw_detections(frame, detected_faces):
-        """
-        Отображает прямоугольники вокруг обнаруженных лиц.
-        """
+
 
         for face in detected_faces:
             x, y, w, h = face["box"]
